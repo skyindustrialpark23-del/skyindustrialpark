@@ -200,7 +200,22 @@ header.solid{background:linear-gradient(90deg,#3d12a6,#6a2ee0);box-shadow:0 4px 
 <section class="box" id="videos" hidden><h2>Videos</h2><div class="vgrid" id="vg"></div></section>
 <section class="box" id="location"><h2 data-t="locT">Location</h2><div class="map"><p id="addr">Address will be added soon</p><iframe id="mapf" title="Project map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="display:none"></iframe><a id="dir" class="btn o" target="_blank" rel="noopener" href="#" style="display:none">Get directions</a></div></section>
 </div>
-<aside class="side"><div class="box"><span class="rera">PROJECT</span><h3 style="margin-top:8px">SKY Industrial Park</h3><p>Industrial plots for business growth</p><p class="pr">Price on request</p><div class="chips"><span class="chip ok">Mutation done</span><span class="chip ok">Conversion done</span></div><button class="btn" data-open="contact">Contact us</button><a class="btn o" data-wa="general" href="#">WhatsApp enquiry</a></div></aside></div>
+<aside class="side">
+  <div class="box">
+    <span class="rera">PROJECT</span>
+    <h3 style="margin-top:8px">SKY Industrial Park</h3>
+    <p>Industrial plots for business growth</p>
+    <p class="pr">Price on request</p>
+    <div class="chips">
+      <span class="chip ok">Mutation done</span>
+      <span class="chip ok">Conversion done</span>
+    </div>
+    <button class="btn" data-open="contact">Contact us</button>
+    <a class="btn o" data-wa="general" href="#">WhatsApp enquiry</a>
+    <button class="btn g" type="button" onclick="document.getElementById('visitModal').showModal()">Book Free Site Visit</button>
+  </div>
+</aside>
+</div>
 <section class="wrap cta"><div class="ctab"><div><h2 data-t="ctaT">Looking for industrial land?</h2><p data-t="ctaS">Tell us your requirement. We will reply with plots, photos and location.</p></div><div class="btns2"><button class="btn o" type="button" data-open="contact">Send requirement</button><a class="btn o" data-wa="general" href="#">WhatsApp</a></div></div></section>
 </main>
 <footer><div class="wrap"><div class="grid"><div><a class="logo" href="#top"><i></i>SKY INDUSTRIAL PARK</a><p style="margin-top:12px;max-width:34ch">The Foundation of Your Industrial Future.</p></div><div><h4>Explore</h4><ul><li><a href="#picks">Plots</a></li><li><a href="#overview">Overview</a></li><li><a href="#amenities">Infrastructure</a></li></ul></div><div><h4>More</h4><ul><li><a href="#gallery">Gallery</a></li><li><a href="#location">Location</a></li><li><a href="#" data-open="contact">Contact</a></li></ul></div><div><h4>Contact</h4><p id="fa"></p><p id="fp" style="margin-top:8px"></p></div></div><div class="copy">&copy; <span id="yr"></span> SKY Industrial Park. All rights reserved.</div></div></footer>
@@ -251,6 +266,39 @@ var cd=$("#contact");$$("[data-open]").forEach(function(b){b.onclick=function(e)
 $$("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});$$("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 $("#cf").onsubmit=function(e){e.preventDefault();var f=e.target;if(!f.n.value.trim()||!/^\+?[\d\s\-()]{7,16}$/.test(f.p.value.trim())){toast("Enter your name and a valid phone number.");return}if(!f.querySelector("[type=checkbox]").checked){toast("Please tick the consent box.");return}
 var t="Hello Sky Industrial Park,\n\nName: "+f.n.value+"\nPhone: "+f.p.value+(f.e.value?"\nEmail: "+f.e.value:"")+(f.plot.value?"\nInterested in: "+f.plot.value:"")+(f.m.value?"\n\n"+f.m.value:""),u=wa(t);if(!u){toast("Nothing was sent: the WhatsApp number is not set yet.");return}window.open(u,"_blank","noopener");cd.close()};
+/* Site Visit Date Minimum Today & Form Submit */
+var vdInput = document.getElementById("vdate");
+if (vdInput) vdInput.min = new Date().toISOString().split("T")[0];
+
+var vf = document.getElementById("vf");
+if (vf) {
+  vf.onsubmit = function(e) {
+    e.preventDefault();
+    if (!vf.vn.value.trim() || !/^\+?[\d\s\-()]{7,16}$/.test(vf.vp.value.trim())) {
+      toast("Please enter your name and a valid phone number.");
+      return;
+    }
+    if (!vf.vd.value) {
+      toast("Please select your preferred visit date.");
+      return;
+    }
+    var msgText = "Hello SKY Industrial Park,\n\n*Free Site Visit Request (Gabberia)*\n" +
+      "Name: " + vf.vn.value.trim() + "\n" +
+      "Phone: " + vf.vp.value.trim() + "\n" +
+      "Date: " + vf.vd.value + "\n" +
+      "Time Slot: " + vf.vt.value + "\n" +
+      "Plot: " + vf.vplot.value +
+      (vf.vnote.value.trim() ? "\nNote: " + vf.vnote.value.trim() : "");
+    
+    var url = wa(msgText);
+    if (!url) {
+      toast("WhatsApp number is not set yet. Add WA_NUMBER in script settings.");
+      return;
+    }
+    window.open(url, "_blank", "noopener");
+    document.getElementById("visitModal").close();
+  };
+}
 /* gallery filter + lightbox */
 var gs=$$(".g"),vis=[],li=0,lb=$("#lb");
 $$(".cats button").forEach(function(b){b.onclick=function(){$$(".cats button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});gs.forEach(function(g){g.hidden=b.dataset.c!=="all"&&g.dataset.c!==b.dataset.c})}});
