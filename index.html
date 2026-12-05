@@ -336,18 +336,20 @@ fetch("/api/content",{cache:"no-store"}).then(function(r){return r.ok?r.json():{
 #picks .trk {
   gap: 24px;
 }
+/* বাম পাশের অংশটি আরও সরু করার আপডেটেড কোড */
 #picks .trk .big {
   flex: 0 0 76% !important;
-  min-height: 295px !important;
-  max-height: 315px !important;
-  grid-template-columns: 0.68fr 1.32fr !important;
+  min-height: 270px !important;
+  max-height: 285px !important;
+  grid-template-columns: 260px 1fr !important; /* বাম পাশের প্রস্থ ফিক্সড ২৬০px (অনেক সরু) করা হলো */
   border-radius: 16px !important;
   border: 1px solid rgba(34, 10, 94, 0.28) !important;
   overflow: hidden !important;
   box-shadow: 0 18px 40px rgba(34, 10, 94, 0.10) !important;
 }
+
 #picks .trk .big .in {
-  padding: 18px 22px !important;
+  padding: 14px 16px !important; /* ভেতরের প্যাডিং কমানো হয়েছে যাতে সরু জায়গায় সুন্দর ফিট হয় */
   border-right: 1.5px solid rgba(34, 10, 94, 0.22) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -355,68 +357,72 @@ fetch("/api/content",{cache:"no-store"}).then(function(r){return r.ok?r.json():{
   gap: 0 !important;
   min-width: 0;
 }
+
 #picks .trk .big .in h3 {
-  font-size: 18px !important;
+  font-size: 16.5px !important;
   font-weight: 700 !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
   color: var(--pd) !important;
-  margin-bottom: 4px !important;
+  margin-bottom: 3px !important;
 }
-/* Location text style */
+
 #picks .trk .big .in > p.sub:first-of-type {
-  font-size: 14px !important;
+  font-size: 13px !important;
   font-weight: 500 !important;
   color: var(--mu) !important;
   margin-top: 0 !important;
-  margin-bottom: 12px !important;
+  margin-bottom: 10px !important;
 }
-#picks .trk .big .in > p.sub:first-of-type::before {
-  content: "\1F4CD ";
-  font-size: 12px;
-}
-/* Price highlight box */
+
 #picks .trk .big .in .pr {
-  font-size: 16px !important;
+  font-size: 14.5px !important;
   font-weight: 700 !important;
   color: var(--p) !important;
   background: rgba(255, 255, 255, 0.72) !important;
   border: 1px solid rgba(91, 33, 214, 0.16) !important;
-  padding: 8px 14px !important;
-  border-radius: 10px !important;
-  margin-bottom: 8px !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  margin-bottom: 6px !important;
 }
-/* Area badge */
+
 #picks .trk .big .in > p.sub:last-of-type {
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   font-weight: 600 !important;
   color: var(--ink) !important;
   background: rgba(255, 255, 255, 0.55) !important;
-  padding: 7px 12px !important;
+  padding: 5px 12px !important;
   border-radius: 8px !important;
   margin-top: 0 !important;
-  margin-bottom: 10px !important;
+  margin-bottom: 8px !important;
 }
-/* Status chips */
+
 #picks .trk .big .chips {
-  margin: 0 0 10px !important;
-  gap: 6px !important;
+  margin: 0 0 8px !important;
+  gap: 5px !important;
 }
+
 #picks .trk .big .chip {
-  font-size: 11px !important;
-  padding: 3px 9px !important;
+  font-size: 10.5px !important;
+  padding: 2px 8px !important;
 }
-/* Bottom Contact and WhatsApp buttons */
+
 #picks .trk .big .bt {
   margin-top: auto !important;
   display: flex !important;
-  gap: 10px !important;
+  gap: 8px !important;
 }
+
 #picks .trk .big .bt .btn {
-  padding: 8px 14px !important;
-  font-size: 13px !important;
+  padding: 7px 10px !important;
+  font-size: 12.5px !important;
   flex: 1 !important;
 }
+
 #picks .trk .big .im2 {
+  min-height: 270px !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+}
   min-height: 295px !important;
   height: 100% !important;
   border-radius: 0 !important;
