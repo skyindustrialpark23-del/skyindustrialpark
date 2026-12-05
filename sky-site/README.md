@@ -38,3 +38,12 @@ Contact & map (incl. site title, logo text/image, favicon, 2 brand colours, What
 Plots · Service boxes · Overview boxes · Infrastructure boxes · About & main video · Video gallery · Photo gallery · Top menu (dropdowns) ·
 Side menu (☰) · Section tabs · Footer links · Plot tags · Show/Hide whole sections · All headings & texts (43 labels: buttons, hints, form texts, footer text...).
 Link values: `#picks`, `#overview`, `#amenities`, `#gallery`, `#location`, `contact` (opens the form) or `whatsapp`.
+
+## Advanced features
+- **Find your plot** explorer: search, status filter, sort by area, Details window with photos (up to 4), area in Acre/Decimal/Katha/Sq ft, Share link (`#plot=Plot%20A`), Save (shortlist stored in the visitor's browser), Compare up to 3 plots.
+  Fill "Area in square feet" in the admin for each plot to enable unit conversion, sorting and comparison.
+- **Land area converter** (set "1 Katha = ? sq ft" in Contact & map).
+- **Leads**: the enquiry form now saves to the backend (admin > Leads, with CSV download and delete). If the backend is unreachable it falls back to WhatsApp.
+  Spam protection: hidden honeypot field + max 8 enquiries per IP per hour. No email notification yet (it needs an email service) – check the Leads tab regularly.
+- **Brochure PDF** button (upload in Contact & map), back-to-top button, search-engine structured data (JSON-LD).
+- Show/hide the explorer and converter under "Show / hide sections".

@@ -1,5 +1,5 @@
 import { isAdmin } from "../_auth.js";
-const OK = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm"];
+const OK = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "application/pdf"];
 const MAX = 95 * 1024 * 1024;
 const J = { "content-type": "application/json" };
 export async function onRequestPost({ request, env }) {
