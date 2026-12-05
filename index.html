@@ -225,6 +225,35 @@ header.solid{background:linear-gradient(90deg,#3d12a6,#6a2ee0);box-shadow:0 4px 
 <dialog id="contact"><div class="mod"><button class="x" aria-label="Close" data-close>&times;</button><h3>Contact us</h3>
 <form id="cf" novalidate><input name="n" placeholder="Your name" autocomplete="name" required><input name="p" type="tel" placeholder="Phone number" autocomplete="tel" required><input name="e" type="email" placeholder="Email (optional)" autocomplete="email"><input name="plot" placeholder="Interested plot (optional)"><textarea name="m" rows="3" placeholder="Message (optional)"></textarea><label class="c"><input type="checkbox" required style="width:auto"> I agree to be contacted about this enquiry.</label><button class="btn" type="submit">Send on WhatsApp</button></form></div></dialog>
 <dialog id="lb"><button class="x" aria-label="Close" data-close style="color:#fff">&times;</button><img alt="" id="lbi"><div class="lbn"><button id="lp">&#8249; Prev</button><span id="lc"></span><button id="ln">Next &#8250;</button></div></dialog>
+ <dialog id="visitModal">
+  <div class="mod">
+    <button class="x" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button>
+    <h3>Book a Free Site Visit</h3>
+    <p class="sub" style="font-size:13px;margin-bottom:14px">Visit SKY Industrial Park, Gabberia with our site engineer.</p>
+    <form id="vf" novalidate>
+      <input name="vn" placeholder="Your Full Name" required>
+      <input name="vp" type="tel" placeholder="Phone / WhatsApp Number" required>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <input name="vd" type="date" id="vdate" required aria-label="Visit Date">
+        <select name="vt" aria-label="Preferred Time">
+          <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
+          <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
+        </select>
+      </div>
+      <select name="vplot">
+        <option value="All Plots">Interested in: All Plots</option>
+        <option value="Plot 01">Plot 01</option>
+        <option value="Plot 02">Plot 02</option>
+        <option value="Plot 03">Plot 03</option>
+        <option value="Plot 04">Plot 04</option>
+        <option value="Plot 05">Plot 05</option>
+        <option value="Plot 06">Plot 06</option>
+      </select>
+      <textarea name="vnote" rows="2" placeholder="Pickup point or notes (Optional)"></textarea>
+      <button class="btn g" type="submit">Confirm via WhatsApp</button>
+    </form>
+  </div>
+</dialog>
 <script>
 /* SETTINGS: put your WhatsApp number (digits with country code, e.g. 919XXXXXXXXX). Empty = buttons show a notice. */
 var WA_NUMBER="",WA_G="Hello Sky Industrial Park,\n\nI would like to know more about your industrial plots.\n\nThank you.",WA_P="Hello Sky Industrial Park,\n\nI am interested in {plot}.\n\nPlease share the plot area, price, photos and location.\n\nThank you.";
@@ -266,6 +295,39 @@ var cd=$("#contact");$$("[data-open]").forEach(function(b){b.onclick=function(e)
 $$("[data-close]").forEach(function(b){b.onclick=function(){b.closest("dialog").close()}});$$("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 $("#cf").onsubmit=function(e){e.preventDefault();var f=e.target;if(!f.n.value.trim()||!/^\+?[\d\s\-()]{7,16}$/.test(f.p.value.trim())){toast("Enter your name and a valid phone number.");return}if(!f.querySelector("[type=checkbox]").checked){toast("Please tick the consent box.");return}
 var t="Hello Sky Industrial Park,\n\nName: "+f.n.value+"\nPhone: "+f.p.value+(f.e.value?"\nEmail: "+f.e.value:"")+(f.plot.value?"\nInterested in: "+f.plot.value:"")+(f.m.value?"\n\n"+f.m.value:""),u=wa(t);if(!u){toast("Nothing was sent: the WhatsApp number is not set yet.");return}window.open(u,"_blank","noopener");cd.close()};
+/* Site Visit Date Minimum Today & Form Submit */
+var vdInput = document.getElementById("vdate");
+if (vdInput) vdInput.min = new Date().toISOString().split("T")[0];
+
+var vf = document.getElementById("vf");
+if (vf) {
+  vf.onsubmit = function(e) {
+    e.preventDefault();
+    if (!vf.vn.value.trim() || !/^\+?[\d\s\-()]{7,16}$/.test(vf.vp.value.trim())) {
+      toast("Please enter your name and a valid phone number.");
+      return;
+    }
+    if (!vf.vd.value) {
+      toast("Please select your preferred visit date.");
+      return;
+    }
+    var msgText = "Hello SKY Industrial Park,\n\n*Free Site Visit Request (Gabberia)*\n" +
+      "Name: " + vf.vn.value.trim() + "\n" +
+      "Phone: " + vf.vp.value.trim() + "\n" +
+      "Date: " + vf.vd.value + "\n" +
+      "Time Slot: " + vf.vt.value + "\n" +
+      "Plot: " + vf.vplot.value +
+      (vf.vnote.value.trim() ? "\nNote: " + vf.vnote.value.trim() : "");
+    
+    var url = wa(msgText);
+    if (!url) {
+      toast("WhatsApp number is not set yet. Add WA_NUMBER in script settings.");
+      return;
+    }
+    window.open(url, "_blank", "noopener");
+    document.getElementById("visitModal").close();
+  };
+}
 /* Site Visit Date Minimum Today & Form Submit */
 var vdInput = document.getElementById("vdate");
 if (vdInput) vdInput.min = new Date().toISOString().split("T")[0];
